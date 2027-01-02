@@ -60,4 +60,5 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log('All combined checks passed!');
+  console.log('All combined checks passed!')
 }
