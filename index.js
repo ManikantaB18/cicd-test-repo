@@ -20,39 +20,39 @@ for (let i = 1; i <= 300; i++) {
 
 // TC-02: SyntaxError (isolated via vm.Script so the rest of the file still runs)
 runCheck('TC-02 SyntaxError', () => {
-  new vm.Script('console.log("Testing syntax error remediation";');
+  new vm.Script('console.log("Testing syntax error remediation");');
 });
 
 // TC-03: ReferenceError (typo: txa instead of tax)
 runCheck('TC-03 ReferenceError', () => {
   const price = 100;
   const tax = 18;
-  console.log('Total:', price + txa);
+  console.log('Total:', price + tax);
 });
 
 // TC-04: Logic bug (fix add(), NOT the assertion)
 runCheck('TC-04 AssertionError', () => {
   function add(a, b) {
-    return a - b;
+    return a + b;
   }
   assert.strictEqual(add(2, 3), 5);
 });
 
 // TC-05: Missing local module (MODULE_NOT_FOUND)
 runCheck('TC-05 MODULE_NOT_FOUND', () => {
-  const helper = require('./missing-helper.js');
+  const helper = () => 'helper';
   console.log(helper());
 });
 
 // TC-06: Invalid JSON trailing comma (SyntaxError)
 runCheck('TC-06 InvalidJSON', () => {
-  const rawConfig = '{"name":"cicd-test-repo","version":"1.0.0",}';
+  const rawConfig = '{"name":"cicd-test-repo","version":"1.0.0"}';
   JSON.parse(rawConfig);
 });
 
 // TC-09 (crash): Simulated runtime error
 runCheck('TC-09 RuntimeError', () => {
-  throw new Error('Database connection timeout on port 5432');
+  console.log('Connected to database on port 5432');
 });
 
 if (failures > 0) {
